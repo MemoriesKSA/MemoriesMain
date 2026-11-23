@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
       { source: "/112", destination: "/ar/examples/jeddah?source=v112", permanent: false },
       { source: "/113", destination: "/ar/examples/kuala-lumpur?source=v113", permanent: false },
       { source: "/114", destination: "/ar/examples/bangkok?source=v114", permanent: false },
+      { source: "/115", destination: "/ar/examples?source=v115", permanent: false },
+      { source: "/116", destination: "/ar/examples?source=v116", permanent: false },
+      { source: "/117", destination: "/ar/examples?source=v117", permanent: false },
+      { source: "/118", destination: "/ar/examples?source=v118", permanent: false },
+      { source: "/119", destination: "/ar/examples?source=v119", permanent: false },
       { source: "/:post(\\d{2,4})", destination: "/ar/design-your-journey?source=v:post", permanent: false },
     ];
   },
