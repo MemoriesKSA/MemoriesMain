@@ -4,16 +4,23 @@ import { createSupabaseAdminClient } from "../../../supabase-admin";
 import { getReviewerLocale } from "../../get-locale";
 import { reviewerT } from "../../i18n";
 import { ProposalForm } from "../proposal-form";
-import { updateProposal, publishProposal, setPlanPaid } from "../actions";
+import { updateProposal, publishProposal, redoPlan, setPlanPaid } from "../actions";
+import { canRedoPlan } from "../redo-submission";
 import { planUrl } from "../../../journey/plan-link";
 import { loadRequestAnswers } from "../../../request-answers";
+
+// Actions used on this page run under this limit, and redoPlan writes a whole
+// plan after it responds. Same ceiling as the journeys route.
+export const maxDuration = 800;
+
+const redoBox = { maxWidth: 980, margin: "16px auto 0", padding: "12px 16px", border: "1px solid #ddd6c6", borderRadius: 12, background: "#fbf8f1", fontSize: 14 };
 
 export default async function EditProposalPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ error?: string; saved?: string; published?: string }>;
+  searchParams: Promise<{ error?: string; saved?: string; published?: string; redo?: string }>;
 }) {
   const email = await getReviewerEmail();
   if (!email) redirect("/internal/login");
@@ -36,6 +43,25 @@ export default async function EditProposalPage({
 
   return (
     <>
+    {search.redo === "1" && !proposal.itinerary_en && (
+      <p style={redoBox}>
+        {locale === "ar"
+          ? "بدأت كتابة الخطة، وتستغرق عادةً نحو 10 دقائق. لا تضغط حفظ في هذه الصفحة. حدّثها بعد ذلك لترى الخطة."
+          : "Writing has started and usually takes about 10 minutes. Do not press Save on this page. Refresh it after that to see the plan."}
+      </p>
+    )}
+    {asked && canRedoPlan(proposal) && (
+      <form action={redoPlan.bind(null, id)} style={redoBox}>
+        <p style={{ margin: "0 0 10px" }}>
+          {locale === "ar"
+            ? "لم تُكتب خطة هذا الطلب. كتابتها لها تكلفة، وإذا نجح الفحص تُرسل للعميل تلقائيًا."
+            : "This request never got its plan. Writing it costs money. If the check comes back clean, it is emailed to the customer automatically."}
+        </p>
+        <button type="submit" style={{ padding: "10px 18px", border: 0, borderRadius: 8, background: "#17483b", color: "#fff", fontWeight: 700, cursor: "pointer" }}>
+          {locale === "ar" ? "اكتب الخطة" : "Write this plan"}
+        </button>
+      </form>
+    )}
     {askedRows.length > 0 && (
       <details open style={{ maxWidth: 980, margin: "16px auto 0", padding: "12px 16px", border: "1px solid #ddd6c6", borderRadius: 12, background: "#fbf8f1", fontSize: 13 }}>
         <summary style={{ cursor: "pointer", fontWeight: 700 }}>{locale === "ar" ? "إجابات العميل في النموذج" : "What the customer asked for (form answers)"}</summary>
