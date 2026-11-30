@@ -31,7 +31,7 @@ const travellerTypes: LocalChoice[] = [
 ];
 const transportChoices: LocalChoice[] = [
   { value: "flights", en: "Plane tickets", ar: "تذاكر الطيران", detailEn: "Compare suitable routes and fares", detailAr: "مقارنة المسارات والأسعار المناسبة" },
-  { value: "airport", en: "Airport transfers", ar: "توصيل المطار", detailEn: "A smooth welcome and departure", detailAr: "استقبال ومغادرة مريحة" },
+  { value: "airport", en: "Airport transfers", ar: "توصيل المطار", detailEn: "We help you find reliable services", detailAr: "نساعدك في إيجاد خدمات موثوقة" },
   { value: "driver", en: "Private driver", ar: "سائق خاص", detailEn: "Flexible door-to-door travel", detailAr: "تنقل مرن من الباب إلى الباب" },
   { value: "public", en: "Public transport plan", ar: "خطة النقل العام", detailEn: "Routes, passes and practical guidance", detailAr: "المسارات والتذاكر والإرشادات" },
   { value: "rental", en: "Rental car", ar: "سيارة مستأجرة", detailEn: "Vehicle and pickup planning", detailAr: "اختيار السيارة وترتيب الاستلام" },
