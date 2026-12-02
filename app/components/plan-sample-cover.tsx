@@ -13,8 +13,8 @@ const sample = {
     title: "4 days in Jeddah",
     day: "Day 1",
     slots: [
-      { at: "Morning", place: "Al-Balad", rest: ", the old town, before the heat." },
-      { at: "Sunset", place: "Al-Rahma Mosque", rest: " on the water, then dinner on the Corniche." },
+      { at: "Sunset", place: "Al-Rahma Mosque", rest: " on the water, then a walk on the Corniche." },
+      { at: "Evening", place: "Al-Balad", rest: ", the old town, once the shops open and the lanes fill up." },
     ],
     next: ["Day 2", "Day 3", "Day 4"],
     made: "Written around who's coming, with prayer times and halal food in mind.",
@@ -24,8 +24,8 @@ const sample = {
     title: "4 أيام في جدة",
     day: "اليوم الأول",
     slots: [
-      { at: "الصبح", place: "البلد", rest: "، جدة التاريخية، قبل الحر." },
-      { at: "المغرب", place: "مسجد الرحمة", rest: " على البحر، وبعدها عشاء على الكورنيش." },
+      { at: "المغرب", place: "مسجد الرحمة", rest: " على البحر، وبعدها مشي على الكورنيش." },
+      { at: "الليل", place: "البلد", rest: "، جدة التاريخية، لما تفتح المحلات وتزحم الأزقة." },
     ],
     next: ["اليوم الثاني", "اليوم الثالث", "اليوم الرابع"],
     made: "مكتوبة على حسب مين مسافر معك، مع أوقات الصلاة والأكل الحلال.",
