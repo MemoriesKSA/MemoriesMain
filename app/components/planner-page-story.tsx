@@ -1,5 +1,6 @@
 import { BookOpen, Compass, GraduationCap, Heart, Home, Route, ShieldCheck, Sparkles } from "lucide-react";
 import { NIGHT_RATE, PLANS_FREE } from "../journey/pricing";
+import { PlanSampleCover } from "./plan-sample-cover";
 
 type Story = { icon: typeof Sparkles; eyebrow: string; title: string; copy: string };
 
@@ -35,7 +36,7 @@ const studyStories: Record<"en" | "ar", Story[]> = {
 
 // `short` is the lead for the three-question form ad visitors get: one line
 // and the offer, so the questions start on the first screen of a phone.
-export function PlannerPageStory({ variant, locale = "en", short = false }: { variant: "dream" | "study"; locale?: "en" | "ar"; short?: boolean }) {
+export function PlannerPageStory({ variant, locale = "en", short = false, proof = null }: { variant: "dream" | "study"; locale?: "en" | "ar"; short?: boolean; proof?: number | null }) {
   const ar = locale === "ar";
   const study = variant === "study";
   const chapters = study ? studyStories[locale] : dreamStories[locale];
@@ -45,9 +46,11 @@ export function PlannerPageStory({ variant, locale = "en", short = false }: { va
 
   return <div className={`plannerStory ${study ? "studyStory" : "dreamStory"}`} dir={ar ? "rtl" : "ltr"}>
     {short ? <div className="plannerStoryLead shortLead">
-      <p className="kicker light">{ar ? "حلمك يبدأ من هنا" : "Your dream starts here"}</p>
-      <h1>{ar ? <>خطة رحلتك،{" "}<br /><em>مكتوبة لك.</em></> : <>Your trip plan,{" "}<br /><em>written for you.</em></>}</h1>
       <div className="shortOffer">{PLANS_FREE ? (ar ? "مجانية حاليًا" : "Free right now") : (ar ? `سعر الخطة ${NIGHT_RATE} ريال لليلة` : `A plan is SAR ${NIGHT_RATE} a night`)}</div>
+      <h1>{ar ? "رحلتك جاهزة قبل ما تسافر." : "Your trip, already planned."}</h1>
+      <p className="shortSub">{ar ? "جاوب على ثلاث أسئلة، ونكتب لك خطتك يوم بيوم ونرسلها لإيميلك." : "Tell us three things. We write every day of it and send it to you."}</p>
+      <PlanSampleCover locale={locale} />
+      {proof ? <p className="shortProof"><b>{proof}</b><span>{ar ? `${proof > 10 ? "خطة رحلة" : "خطط رحلات"} كتبناها وأرسلناها في آخر 30 يوم` : "trip plans written and sent in the last 30 days"}</span></p> : null}
     </div> : <div className="plannerStoryLead">
       <p className="kicker light">{study ? (ar ? "فصلك القادم" : "Your next chapter") : (ar ? "حلمك يبدأ من هنا" : "Your dream starts here")}</p>
       <h1>{study ? (ar ? <>الدراسة في الخارج،<br /><em>بمسار أوضح.</em></> : <>Study abroad,<br /><em>with a clearer path.</em></>) : (ar ? <>لنصمّم رحلة<br /><em>لا يحلم بها إلا أنت.</em></> : <>Let&apos;s design a journey<br /><em>only you could dream.</em></>)}</h1>

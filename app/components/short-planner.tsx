@@ -329,12 +329,12 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
   return <div className="shortPlannerWrap">
     <form ref={formRef} className="shortPlanner" onSubmit={submit} noValidate>
       <input className="srOnly" tabIndex={-1} autoComplete="off" name="website" aria-hidden="true" />
-      <p className="shortKicker">{t(ar, "Three questions, that's all", "ثلاث أسئلة وبس")}</p>
+      <h2 className="shortTitle">{t(ar, "Start yours", "ابدأ خطتك")}</h2>
 
       <fieldset className={question("where")} data-q="where">
         <legend><span>1</span>{t(ar, "Where do you want to go?", "وين ودك تروح؟")}</legend>
         <div className="shortChips">
-          {quickDestinations.map((item) => <button type="button" key={item.city} className={chip(!elsewhere && city === item.city && country === item.country)} aria-pressed={!elsewhere && city === item.city && country === item.country} onClick={() => pickQuick(item)}>{ar ? item.ar : item.en}</button>)}
+          {quickDestinations.map((item) => <button type="button" key={item.city} className={chip(!elsewhere && city === item.city && country === item.country)} aria-pressed={!elsewhere && city === item.city && country === item.country} onClick={() => pickQuick(item)}><img src={`/images/thumbs/${item.city}.webp`} alt="" width={30} height={30} loading="lazy" decoding="async" />{ar ? item.ar : item.en}</button>)}
           <button type="button" className={chip(elsewhere, true)} aria-pressed={elsewhere} onClick={() => { mark("where"); setElsewhere(true); setCountry(""); setCity(""); }}>{t(ar, "Somewhere else +", "مكان ثاني +")}</button>
         </div>
         {elsewhere ? <div className="shortElsewhere">
@@ -382,11 +382,9 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
 
       {problemText ? <p className="shortProblem" role="alert">{problemText}</p> : null}
       <button className="button gold shortSubmit" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? t(ar, "Sending your request…", "نرسل طلبك…") : PLANS_FREE ? t(ar, "Send me my free plan", "أرسلوا لي خطتي المجانية") : t(ar, "Send me my plan", "أرسلوا لي خطتي")}
+        {status === "sending" ? t(ar, "Sending your request…", "نرسل طلبك…") : t(ar, "Write my plan", "اكتبوا لي خطتي")}
       </button>
-      {/* Every request now has an email, and an emailed plan goes out by
-          itself once it is written, inside the window. */}
-      <p className="shortPromise">{t(ar, `It reaches your inbox within ${hours} hours`, `توصل إيميلك خلال ${hours} ساعات`)}{PLANS_FREE ? t(ar, " · nothing to pay", " · بدون دفع") : t(ar, ` · SAR ${NIGHT_RATE} a night`, ` · ${NIGHT_RATE} ريال لليلة`)}</p>
+      <p className="shortPromise">{PLANS_FREE ? t(ar, "Free right now. Arrives by email.", "مجانية حاليًا، وتوصلك على إيميلك.") : t(ar, `Arrives by email. SAR ${NIGHT_RATE} a night.`, `توصلك على إيميلك. ${NIGHT_RATE} ريال لليلة.`)}</p>
       <p className="shortLegal">{ar
         ? <>بالإرسال أنت موافق على <a href="/ar/privacy" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a> و<a href="/ar/terms" target="_blank" rel="noopener noreferrer">الشروط</a></>
         : <>By sending you agree to the <a href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and the <a href="/terms" target="_blank" rel="noopener noreferrer">Terms</a></>}</p>

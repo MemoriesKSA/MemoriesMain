@@ -977,3 +977,62 @@ html[data-theme="dark"] .shortContact>input::placeholder,html[data-theme="dark"]
 .winterPage .cityPlanCta h2{font-size:clamp(2.4rem,4.5vw,3.8rem);line-height:1.1}
 @media(max-width:780px){.winterGrid{grid-template-columns:1fr}.winterCard{padding:22px}.winterPage .pageHero h1{font-size:2.35rem}}
 .winterHeroLink{margin-top:18px;color:var(--ink);font-size:.85rem}
+/* Short form, 2 Dec 2026 redesign (Habib's pick: the C2 sample-plan cover with C3's proof line).
+   Desktop: the cover sits under the headline in the dark left column. Phone: the dark band ends
+   part-way down the cover and the form sits on the page colour, so the cover overlaps the seam. */
+.shortPlannerHero .plannerStoryLead.shortLead .shortOffer{margin:0}
+.shortPlannerHero .plannerStoryLead.shortLead h1{margin:18px 0 12px;font-size:clamp(2.6rem,4.4vw,3.9rem);font-weight:500;line-height:1.04;letter-spacing:0}
+html[dir="rtl"] .shortPlannerHero .plannerStoryLead.shortLead h1{font-weight:600;line-height:1.25}
+.shortPlannerHero .plannerStoryLead.shortLead>p.shortSub{display:block;max-width:34ch;margin:0;color:rgba(255,255,255,.76);font-size:1.06rem;line-height:1.6}
+.planCover{position:relative;max-width:480px;margin:28px 0 0;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 24px 50px -24px rgba(4,20,17,.75)}
+.planCoverPhoto{position:relative;height:180px;overflow:hidden;border-radius:18px 18px 0 0}
+.planCoverPhoto img{display:block;width:100%;height:100%;object-fit:cover}
+.planCoverPhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(8,26,23,.82))}
+.planCoverCap{position:absolute;z-index:1;inset-inline:16px;bottom:12px;color:#fff}
+.planCoverCap small{font-size:.75rem;font-weight:700;opacity:.88}
+.planCoverCap strong{display:block;font:600 1.9rem/1.05 var(--font-display),Georgia,serif}
+.planCoverCap[dir="rtl"] strong{font-size:1.6rem;line-height:1.3}
+.planCoverLang{position:absolute;z-index:1;top:12px;inset-inline-end:12px;display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.94)}
+.planCoverLang button{min-height:30px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:#173c36;font-size:.75rem;font-weight:800;cursor:pointer}
+.planCoverLang button[aria-pressed="true"]{background:#102d29;color:#fff}
+.planCoverLang button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.planCoverBody{padding:6px 16px 4px}
+.planCoverDay{margin:10px 0 2px;font-size:.8rem;font-weight:800}
+.planCoverSlot{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.planCoverSlot em{padding-top:2px;color:#8a6424;font-size:.75rem;font-style:normal;font-weight:800}
+.planCoverSlot p{margin:0;font-size:.86rem;line-height:1.5}
+.planCoverNext{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;font-weight:700}
+.planCoverSlot+.planCoverNext{border-top:0}
+.planCoverNext span{width:120px;height:8px;border-radius:4px;background:#efe9de}
+.planCoverMade{margin:0;padding:11px 16px;border-radius:0 0 18px 18px;background:#fbf4e6;color:#7a5820;font-size:.8rem;font-weight:700;line-height:1.5}
+.shortPlannerHero .plannerStoryLead.shortLead>p.shortProof{display:flex;align-items:center;gap:12px;max-width:480px;margin:18px 0 0;padding:12px 16px;border:1px solid rgba(230,185,93,.28);border-radius:14px;background:rgba(230,185,93,.1);color:#f1dfb8;font-size:.88rem;font-weight:700;line-height:1.4}
+.shortProof b{flex:none;color:var(--gold-light);font:600 2rem/1 var(--font-display),Georgia,serif}
+.shortTitle{margin:0 0 2px;font-size:2rem;font-weight:600;line-height:1.05}
+.shortChip{display:inline-flex;align-items:center}
+.shortChip img{flex:none;width:28px;height:28px;margin-inline:-10px 8px;border-radius:50%;object-fit:cover}
+.shortChip.on,.shortChip.ghost.on{border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:none}
+.shortSubmit{border-radius:12px;font-size:1rem}
+html[data-theme="dark"] .planCoverSlot em{color:var(--gold-light)}
+html[data-theme="dark"] .planCoverNext span{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .planCoverMade{background:rgba(231,185,79,.09);color:#e6cf9f}
+html[data-theme="dark"] .planCover{box-shadow:0 24px 50px -24px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04)}
+@media(max-width:780px){
+  .shortPlannerHero{position:relative;z-index:0;overflow:hidden;background:var(--ivory)}
+  .planCover::before{content:"";position:absolute;z-index:-1;top:-100vh;bottom:calc(100% - 132px);left:-50vw;right:-50vw;background:radial-gradient(circle at 8% 30%,#37645c,transparent 30%),#102d29}
+  .shortPlannerHero .plannerStoryLead.shortLead h1{margin:16px 0 10px;font-size:2.35rem}
+  html[dir="rtl"] .shortPlannerHero .plannerStoryLead.shortLead h1{font-size:2rem}
+  .shortPlannerHero .plannerStoryLead.shortLead>p.shortSub{font-size:.95rem}
+  .planCover{margin-top:22px}
+  .planCoverPhoto{height:160px}
+  .shortPlannerHero .plannerStoryLead.shortLead>p.shortProof{border-color:#efdfbf;background:#fbf4e6;color:#6d5022}
+  .shortPlannerHero .shortProof b{color:var(--gold)}
+  .shortPlannerHero .plannerStoryChapters{display:none}
+  .shortPlannerHero .formHeroGrid .shortPlannerWrap>p.shortFullLink{color:var(--muted)}
+  .shortPlannerHero .shortFullLink button{color:#8a6424}
+  .shortPlannerHero .shortPlanner{padding:20px 16px 18px}
+  html[data-theme="dark"] .shortPlannerHero{background:var(--ivory)}
+  html[data-theme="dark"] .planCover::before{background:radial-gradient(circle at 9% 10%,#244d41,transparent 28%),linear-gradient(140deg,#061e1b,#17271f)}
+  html[data-theme="dark"] .shortPlannerHero .plannerStoryLead.shortLead>p.shortProof{border-color:rgba(230,185,93,.22);background:rgba(231,185,79,.09);color:#e6cf9f}
+  html[data-theme="dark"] .shortPlannerHero .shortProof b{color:var(--gold-light)}
+  html[data-theme="dark"] .shortPlannerHero .shortFullLink button{color:var(--gold-light)}
+}
