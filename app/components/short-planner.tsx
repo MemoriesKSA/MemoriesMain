@@ -158,6 +158,11 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
   const submissionId = useRef("");
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
+  // Opening the full form swaps it in where the short one was, and the reader
+  // is usually far down by then (they tapped it under the place buttons). Take
+  // them to its first question rather than leaving them to scroll back up
+  // (Habib, 2 Dec 2026).
+  const fullRef = useRef<HTMLDivElement>(null);
 
   // Counted like the full form's steps, with an "s_" in front so the two
   // forms can be told apart: the counter carries a step and a source only.
@@ -195,7 +200,13 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
     setFull(true);
   }
 
-  if (full) return <JourneyPlanner locale={locale} initialPath={country === "saudi-arabia" ? "saudi" : "journey"} initialCountry={country} initialCity={city} source={source} />;
+  useEffect(() => {
+    if (!full) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => fullRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }));
+  }, [full]);
+
+  if (full) return <div ref={fullRef} style={{ scrollMarginTop: 16 }}><JourneyPlanner locale={locale} initialPath={country === "saudi-arabia" ? "saudi" : "journey"} initialCountry={country} initialCity={city} source={source} /></div>;
 
   const selectedCountry = plannableCountries.find((item) => item.value === country);
   const cityLabel = quickDestinations.find((item) => item.city === city && item.country === country)?.[ar ? "ar" : "en"]
