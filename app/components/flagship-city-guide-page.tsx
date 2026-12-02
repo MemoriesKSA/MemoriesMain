@@ -13,6 +13,8 @@ import { activeSeasonFor, seasonEndsAt } from "../seasons-data";
 import { SeasonLogo } from "./season-logo";
 import { SeasonCountdown } from "./season-countdown";
 import { Breadcrumb } from "./breadcrumb";
+import { CitySeoBlock } from "./city-seo-block";
+import { citySeoArFor } from "../city-seo-ar";
 import { SectionJumpNav, type JumpNavItem } from "./section-jump-nav";
 import { WeatherTransportTabs } from "./weather-transport-tabs";
 import { FaqAccordion, type FaqItem } from "./faq-accordion";
@@ -134,6 +136,7 @@ export async function FlagshipCityGuidePage({
   locale?: Locale;
 }) {
   const ar = locale === "ar";
+  const seo = citySeoArFor(country.slug, city.slug);
   const prefix = ar ? "/ar" : "";
   const isWorship = guide.tone === "worship";
   const planHref = `${prefix}/design-your-journey?country=${country.slug}&city=${city.slug}&source=flagship-guide`;
@@ -247,6 +250,8 @@ export async function FlagshipCityGuidePage({
           <ArrowRight className={ar ? "directionArrow" : ""} size={15} />
         </Link>
       </section>
+
+      {ar && seo ? <CitySeoBlock seo={seo} /> : null}
 
       <section className="container flagshipWeather" id="weather">
         <p className="kicker">{ar ? "الطقس والتوقيت" : "Weather & timing"}</p>
@@ -400,7 +405,7 @@ export async function FlagshipCityGuidePage({
           <h2>
             {isWorship
               ? (ar ? <>لنرتّب رحلتك<br /><em>إلى {cityName}.</em></> : <>Let&rsquo;s arrange your journey<br /><em>to {cityName}.</em></>)
-              : (ar ? <>لنصمم باقة حلمك<br /><em>في {cityName}.</em></> : <>Let&rsquo;s shape your dream<br /><em>in {cityName}.</em></>)}
+              : (ar ? <>خلنا نكتب خطتك<br /><em>في {cityName}.</em></> : <>Let&rsquo;s shape your dream<br /><em>in {cityName}.</em></>)}
           </h2>
           <p>
             {isWorship

@@ -772,12 +772,12 @@ const flagshipCityGuides: Record<string, FlagshipCityGuide> = {
     ],
     sampleDay: [
       {
-        timeEn: "Morning",
-        timeAr: "الصباح",
+        timeEn: "Late afternoon",
+        timeAr: "العصر",
         placeEn: "Al-Balad",
         placeAr: "البلد",
-        descriptionEn: "Wander the coral-stone streets before the day's heat arrives.",
-        descriptionAr: "تجوّل في أزقة الحجر المرجاني قبل اشتداد حر النهار.",
+        descriptionEn: "Wander the coral-stone streets after 5, once the shops open and the heat has gone.",
+        descriptionAr: "تجوّل في أزقة الحجر المرجاني بعد الخامسة، لما تفتح المحلات ويخف الحر.",
       },
       {
         timeEn: "Sunset",

@@ -5,12 +5,14 @@ import { CityGuidePage } from "../../../../components/city-guide-page";
 import { FlagshipCityGuidePage } from "../../../../components/flagship-city-guide-page";
 import { cityGuideBySlug, countryGuideBySlug, countryGuides } from "../../../../destination-guide-data";
 import { flagshipCityGuideBySlug, isEditorialGuide } from "../../../../flagship-city-data";
+import { citySeoArFor } from "../../../../city-seo-ar";
 
 export function generateStaticParams() { return countryGuides.flatMap((country) => country.cities.map((city) => ({ slug: country.slug, city: city.slug }))); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; city: string }> }): Promise<Metadata> {
   const { slug, city: citySlug } = await params;
   const country = countryGuideBySlug(slug); const city = cityGuideBySlug(slug, citySlug);
-  return country && city ? { title: `${city.nameAr}، ${country.nameAr}`, description: city.introAr, alternates: pageAlternates(`/destinations/${slug}/${citySlug}`, "ar") } : {};
+  const seo = citySeoArFor(slug, citySlug);
+  return country && city ? { title: seo?.title ?? `${city.nameAr}، ${country.nameAr}`, description: seo?.description ?? city.introAr, alternates: pageAlternates(`/destinations/${slug}/${citySlug}`, "ar") } : {};
 }
 export default async function CityPage({ params }: { params: Promise<{ slug: string; city: string }> }) {
   const { slug, city: citySlug } = await params;
