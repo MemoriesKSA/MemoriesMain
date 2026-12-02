@@ -33,6 +33,15 @@ const nextConfig: NextConfig = {
       { source: "/117", destination: "/ar/examples?source=v117", permanent: false },
       { source: "/118", destination: "/ar/examples?source=v118", permanent: false },
       { source: "/119", destination: "/ar/examples?source=v119", permanent: false },
+      // Batch 131-137 (one place each, post 96's recipe): the form opens with
+      // that place already chosen, and the tag still says which video it was.
+      { source: "/131", destination: "/ar/design-your-journey?source=v131&country=saudi-arabia&city=jeddah", permanent: false },
+      { source: "/132", destination: "/ar/design-your-journey?source=v132&country=saudi-arabia&city=alula", permanent: false },
+      { source: "/133", destination: "/ar/design-your-journey?source=v133&country=saudi-arabia&city=riyadh", permanent: false },
+      { source: "/134", destination: "/ar/design-your-journey?source=v134&country=saudi-arabia&city=jeddah", permanent: false },
+      { source: "/135", destination: "/ar/design-your-journey?source=v135&country=turkey&city=istanbul", permanent: false },
+      { source: "/136", destination: "/ar/design-your-journey?source=v136&country=turkey&city=trabzon", permanent: false },
+      { source: "/137", destination: "/ar/design-your-journey?source=v137&country=saudi-arabia&city=alula", permanent: false },
       { source: "/:post(\\d{2,4})", destination: "/ar/design-your-journey?source=v:post", permanent: false },
     ];
   },
