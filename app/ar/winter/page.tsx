@@ -20,7 +20,7 @@ import { exampleHref } from "../../examples/example-plans";
 //   (example-plans.ts, INDEXED_EXAMPLES).
 // The date line is refreshed on 1 Dec and 1 Jan (the SEO Lead reminds the PM).
 
-const UPDATED = "آخر تحديث: 18 نوفمبر 2026";
+const UPDATED = "آخر تحديث: 2 ديسمبر 2026";
 const REQUEST = "/ar/design-your-journey?source=winter";
 
 type Place = { id?: string; name: string; text: string; days: string; guide: string; example?: string };

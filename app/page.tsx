@@ -14,7 +14,7 @@ import { activeSeasonFor } from "./seasons-data";
 const promises = [
   { icon: Medal, title: "Tailor-made journeys", text: "Built around your dream" },
   { icon: MoonStar, title: "Halal-aware planning", text: "Prayer spaces and halal food" },
-  { icon: Compass, title: "Complete planning", text: "Flights, stays, drivers & more" },
+  { icon: Compass, title: "Complete planning", text: "We suggest flights, stays & transport" },
   { icon: Globe2, title: "Open to the world", text: "Travel from or to Saudi Arabia" },
 ];
 
@@ -67,7 +67,7 @@ export default function Home() {
           <div><strong>01</strong><span>Dream Journeys Worldwide</span></div>
           <div><strong>02</strong><span>Discover Saudi Arabia</span></div>
           <div><strong>03</strong><span>Arabic &amp; English Plans</span></div>
-          <div><strong>04</strong><span>Ready In Hours, Not Weeks</span></div>
+          <div><strong>04</strong><span>Sent To Your Inbox</span></div>
         </div>
       </section>
     </main>
