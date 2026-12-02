@@ -5,7 +5,7 @@ import { track } from "@vercel/analytics";
 import { Check, CheckCircle2, ChevronLeft, MapPin, Search } from "lucide-react";
 import { ElasticSelect } from "./form-controls";
 import { JourneyPlanner } from "./journey-planner";
-import { plannableCountries } from "./planner-data";
+import { plannableCountries, travelCountries } from "./planner-data";
 import { NIGHT_RATE, PLANS_FREE } from "../journey/pricing";
 import { STANDARD_WINDOW_HOURS } from "../follow/release";
 import { firstVisitFields } from "./first-visit";
@@ -148,6 +148,15 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
     const found = plannableCountries.find((item) => item.value === initialCountry);
     if (!found) return null;
     return { country: found.value, city: found.cities.some((item) => item.value === initialCity) ? initialCity ?? "" : "" };
+  });
+  // A link naming a place we do not plan yet (the home page's Paris card did,
+  // Habib 2 Dec) used to land on "Where to?" with no word about it. Say so.
+  const [notYet] = useState(() => {
+    if (startAt || startElsewhere || !initialCountry) return null;
+    const land = travelCountries.find((item) => item.value === initialCountry);
+    if (!land) return null;
+    const town = land.cities.find((item) => item.value === initialCity);
+    return { en: town?.en ?? land.en, ar: town?.ar ?? land.ar };
   });
   const [country, setCountry] = useState(startAt?.country ?? startElsewhere?.country ?? "");
   const [city, setCity] = useState(startAt?.city ?? startElsewhere?.city ?? "");
@@ -433,6 +442,7 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
       <div className={`stepBody${back ? " back" : ""}${leaving ? " leaving" : ""}`} key={step} role="group" aria-labelledby="short-step-q" data-q={["where", "when", "who", "contact"][step]}>
         <h2 id="short-step-q" ref={stepHead} tabIndex={-1} className="stepQ">{questions[step]}</h2>
         {hints[step] ? <p className="stepHint">{hints[step]}</p> : null}
+        {step === 0 && notYet && !country ? <p className="stepNotYet">{t(ar, `We don't plan trips to ${notYet.en} yet. Pick a place below and we'll write your plan.`, `لسه ما نخطط رحلات إلى ${notYet.ar}. اختر مكان من تحت ونكتب لك خطتك.`)}</p> : null}
 
         {step === 0 ? <>
           <div className="stepPlaces">

@@ -1186,3 +1186,11 @@ html[data-theme="dark"] .stepWhere svg{color:var(--gold-light)}
 html[data-theme="dark"] .stepped .shortDates .dateBox{border-color:var(--line);background:#17332d}
 html[data-theme="dark"] .stepped .shortDates .dateBox input{background:transparent;color:#eaf3ef}
 @media(max-width:780px){.stepped .shortDates{grid-template-columns:1fr}}
+/* Sample cover for a place that came with the link (2 Dec): a city's sample-day moment is a
+   place and one line about it, and a place with no sample day shows its days blank. */
+.planCoverNote{display:block;margin-top:2px;color:var(--muted);font-size:.82rem;line-height:1.45}
+.planCover.forPlace .planCoverBody>.planCoverNext:first-child{border-top:0}
+/* A place we do not plan yet: the home card's quiet note, and the form's line when a link names one. */
+.featuredSoon{color:var(--muted);font-size:.84rem;font-weight:700}
+.stepNotYet{margin:12px 0 0;padding:10px 12px;border:1px solid rgba(200,149,63,.38);border-radius:12px;background:rgba(200,149,63,.08);color:var(--ink);font-size:.86rem;font-weight:700;line-height:1.45}
+html[data-theme="dark"] .stepNotYet{border-color:rgba(230,185,93,.3);background:rgba(231,185,79,.08)}

@@ -1,6 +1,7 @@
 import { BookOpen, Compass, GraduationCap, Heart, Home, Route, ShieldCheck, Sparkles } from "lucide-react";
 import { NIGHT_RATE, PLANS_FREE } from "../journey/pricing";
 import { PlanSampleCover } from "./plan-sample-cover";
+import type { CoverPlace } from "../journey/cover-place";
 
 type Story = { icon: typeof Sparkles; eyebrow: string; title: string; copy: string };
 
@@ -36,7 +37,7 @@ const studyStories: Record<"en" | "ar", Story[]> = {
 
 // `short` is the lead for the three-question form ad visitors get: one line
 // and the offer, so the questions start on the first screen of a phone.
-export function PlannerPageStory({ variant, locale = "en", short = false, proof = null }: { variant: "dream" | "study"; locale?: "en" | "ar"; short?: boolean; proof?: number | null }) {
+export function PlannerPageStory({ variant, locale = "en", short = false, proof = null, place = null }: { variant: "dream" | "study"; locale?: "en" | "ar"; short?: boolean; proof?: number | null; place?: CoverPlace | null }) {
   const ar = locale === "ar";
   const study = variant === "study";
   const chapters = study ? studyStories[locale] : dreamStories[locale];
@@ -49,7 +50,7 @@ export function PlannerPageStory({ variant, locale = "en", short = false, proof 
       <div className="shortOffer">{PLANS_FREE ? (ar ? "مجانية حاليًا" : "Free right now") : (ar ? `سعر الخطة ${NIGHT_RATE} ريال لليلة` : `A plan is SAR ${NIGHT_RATE} a night`)}</div>
       <h1>{ar ? "رحلتك جاهزة قبل ما تسافر." : "Your trip, already planned."}</h1>
       <p className="shortSub">{ar ? "جاوب على ثلاث أسئلة، ونكتب لك خطتك يوم بيوم ونرسلها لإيميلك." : "Tell us three things. We write every day of it and send it to you."}</p>
-      <PlanSampleCover locale={locale} />
+      <PlanSampleCover locale={locale} place={place} />
       {proof ? <p className="shortProof"><b>{proof}</b><span>{ar ? `${proof > 10 ? "خطة رحلة" : "خطط رحلات"} كتبناها وأرسلناها في آخر 30 يوم` : "trip plans written and sent in the last 30 days"}</span></p> : null}
     </div> : <div className="plannerStoryLead">
       <p className="kicker light">{study ? (ar ? "فصلك القادم" : "Your next chapter") : (ar ? "حلمك يبدأ من هنا" : "Your dream starts here")}</p>

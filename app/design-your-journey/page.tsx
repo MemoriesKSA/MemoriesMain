@@ -4,6 +4,7 @@ import { JourneyPlanner } from "../components/journey-planner";
 import { PlannerPageStory } from "../components/planner-page-story";
 import { ShortPlanner } from "../components/short-planner";
 import { planProof } from "../journey/recent-plans";
+import { planCoverPlace } from "../journey/cover-place";
 
 export const metadata: Metadata = { alternates: pageAlternates("/design-your-journey", "en"), title: "Design Your Dream Journey", description: "Choose your country, city, dates and complete journey budget, then tell MEMORIES what your dream looks like." };
 
@@ -22,6 +23,7 @@ export default async function DesignJourneyPage({ searchParams }: { searchParams
   // Riyadh's date, so the month buttons are the same on the server and the phone.
   // The live "plans sent" line, read once an hour; only the short form shows it.
   const proof = fromAd ? await planProof() : null;
+  const place = fromAd ? planCoverPlace(country, city) : null;
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh" }).format(new Date());
-  return <main className="innerPage"><section className={`formHero editorialPlannerHero${fromAd ? " shortPlannerHero" : ""}`}><div className="container formHeroGrid"><PlannerPageStory variant="dream" short={fromAd} proof={proof} />{fromAd ? <ShortPlanner source={source ?? ""} today={today} initialCountry={country} initialCity={city} /> : <JourneyPlanner initialPath={country === "saudi-arabia" ? "saudi" : "journey"} initialCountry={country} initialCity={city} fromCityGuide={source === "city-guide"} source={source ?? ""} />}</div></section></main>;
+  return <main className="innerPage"><section className={`formHero editorialPlannerHero${fromAd ? " shortPlannerHero" : ""}`}><div className="container formHeroGrid"><PlannerPageStory variant="dream" short={fromAd} proof={proof} place={place} />{fromAd ? <ShortPlanner source={source ?? ""} today={today} initialCountry={country} initialCity={city} /> : <JourneyPlanner initialPath={country === "saudi-arabia" ? "saudi" : "journey"} initialCountry={country} initialCity={city} fromCityGuide={source === "city-guide"} source={source ?? ""} />}</div></section></main>;
 }
