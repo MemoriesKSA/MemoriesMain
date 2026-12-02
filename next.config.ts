@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
       { source: "/135", destination: "/ar/design-your-journey?source=v135&country=turkey&city=istanbul", permanent: false },
       { source: "/136", destination: "/ar/design-your-journey?source=v136&country=turkey&city=trabzon", permanent: false },
       { source: "/137", destination: "/ar/design-your-journey?source=v137&country=saudi-arabia&city=alula", permanent: false },
+      { source: "/138", destination: "/ar/design-your-journey?source=v138&country=georgia&city=tbilisi", permanent: false },
       { source: "/:post(\\d{2,4})", destination: "/ar/design-your-journey?source=v:post", permanent: false },
     ];
   },
