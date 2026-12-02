@@ -2,7 +2,7 @@
 
 import { type CSSProperties, FormEvent, type PointerEvent as ReactPointerEvent, useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { Check, CheckCircle2, ChevronLeft, Search } from "lucide-react";
+import { Check, CheckCircle2, ChevronLeft, MapPin, Search } from "lucide-react";
 import { ElasticSelect } from "./form-controls";
 import { JourneyPlanner } from "./journey-planner";
 import { plannableCountries } from "./planner-data";
@@ -421,6 +421,14 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
         <span>{t(ar, `Question ${step + 1} of 4`, `السؤال ${step + 1} من 4`)}</span>
       </div>
       <div className="stepBar" aria-hidden="true">{[0, 1, 2, 3].map((index) => <i key={index} className={index <= step ? "on" : ""} />)}</div>
+      {/* The chosen place stays in view after question 1 (Habib, 2 Dec: London's "Start this
+          journey" opened on question 2 with nothing saying London, and the only place named on
+          the screen was the Jeddah sample, so it looked like Jeddah had been picked). */}
+      {step > 0 && country ? <button type="button" className="stepWhere" onClick={() => go(0)}>
+        <MapPin aria-hidden="true" />
+        <b>{cityLabel ? t(ar, `${cityLabel}, ${landName(country)}`, `${cityLabel}، ${landName(country)}`) : landName(country)}</b>
+        <span>{t(ar, "Change", "تغيير")}</span>
+      </button> : null}
 
       <div className={`stepBody${back ? " back" : ""}${leaving ? " leaving" : ""}`} key={step} role="group" aria-labelledby="short-step-q" data-q={["where", "when", "who", "contact"][step]}>
         <h2 id="short-step-q" ref={stepHead} tabIndex={-1} className="stepQ">{questions[step]}</h2>
@@ -452,8 +460,8 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
           </div>
           {when === "exact" ? <>
             <div className="shortDates">
-              <label><span>{t(ar, "From", "من تاريخ")}</span><input type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} /></label>
-              <label><span>{t(ar, "To", "إلى تاريخ")}</span><input type="date" min={fromDate || undefined} value={toDate} onChange={(event) => setToDate(event.target.value)} /></label>
+              <label><span>{t(ar, "From", "من تاريخ")}</span><span className="dateBox"><input type="date" value={fromDate} onChange={(event) => setFromDate(event.target.value)} /></span></label>
+              <label><span>{t(ar, "To", "إلى تاريخ")}</span><span className="dateBox"><input type="date" min={fromDate || undefined} value={toDate} onChange={(event) => setToDate(event.target.value)} /></span></label>
             </div>
             {next(datesNext)}
           </> : null}

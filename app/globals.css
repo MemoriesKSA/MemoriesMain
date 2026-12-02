@@ -1149,14 +1149,40 @@ html[data-theme="dark"][dir="rtl"] .editorialPlannerHero.shortPlannerHero{backgr
 html[data-theme="dark"] .citySeoDays h3,html[data-theme="dark"] .citySeoExample a{color:var(--gold-light)}
 html[data-theme="dark"] .citySeoCta{border:1px solid var(--line);background:#0b2420}
 @media(max-width:780px){.citySeoBlock{padding-block:40px 16px}.citySeoDays>li{padding:15px 16px}.citySeoCta{padding:20px}}
-/* Phones: the section clips its edges (the light half is painted by the cover's ::before, which
-   runs past them), so a Country or City list under "Somewhere else" was cut off at the bottom
-   (Habib, 2 Dec). While a list is open the section grows underneath to make room for it. */
-@media(max-width:780px){.shortPlannerHero:has(.shortElsewhere .elasticSelect.open){padding-bottom:380px}}
+/* "Somewhere else" lists (Habib, 2 Dec, twice: cut off behind something on his phone). They now
+   open inside the card and push it down instead of floating over the page, so no edge, clip or
+   layer in any browser can cover them; on phones the two stack so each list gets the full width. */
+.shortElsewhere{align-items:start}
+.shortElsewhere .elasticMenu{position:relative;top:auto;left:auto;right:auto;z-index:auto;display:none;margin-top:8px;box-shadow:0 14px 34px -18px rgba(13,45,39,.35)}
+.shortElsewhere .elasticSelect.open .elasticMenu{display:block;animation:menuDrop .42s cubic-bezier(.34,1.56,.64,1) backwards}
+@keyframes menuDrop{from{opacity:0;transform:translateY(-8px) scaleY(.94)}}
+@media(max-width:780px){.shortElsewhere{grid-template-columns:1fr}}
+/* An iPhone zooms the whole page in when a box with text under 16px is tapped, which made the
+   lists and date boxes look cut off and squashed. Every box in the short form is 16px, and the
+   list search box is 16px on every phone form. */
+.shortPlannerWrap .selectSearch input{font-size:16px}
+@media(max-width:780px){.selectSearch input{font-size:16px}}
+/* The chosen place, under the progress bar from question 2 on, with a way back to change it. */
+.stepWhere{display:inline-flex;align-items:center;gap:7px;max-width:100%;margin-top:12px;padding-block:6px;padding-inline:9px 12px;border:1px solid rgba(200,149,63,.38);border-radius:999px;background:rgba(200,149,63,.08);color:var(--ink);font:700 .8rem/1.2 var(--font-sans),Arial,sans-serif;cursor:pointer;animation:tileIn .45s cubic-bezier(.22,1,.36,1) backwards}
+.stepWhere svg{flex:none;width:15px;height:15px;color:var(--gold)}
+.stepWhere b{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:800}
+.stepWhere span{flex:none;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.stepWhere:hover span{color:var(--ink)}
+.stepWhere:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+html[data-theme="dark"] .stepWhere{border-color:rgba(230,185,93,.3);background:rgba(231,185,79,.08)}
+html[data-theme="dark"] .stepWhere svg{color:var(--gold-light)}
+@media(prefers-reduced-motion:reduce){.stepWhere,.shortElsewhere .elasticSelect.open .elasticMenu{animation:none}}
 /* Exact dates (Habib, 2 Dec: "From" and "To" ran into each other). Phones give date inputs a
    minimum width, so two side by side overflow a narrow card: let them shrink, and stack on phones. */
 .stepped .shortDates{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
 .stepped .shortDates label{min-width:0;gap:6px;font-size:.76rem}
 .stepped .shortDates input{display:block;width:100%;min-width:0;max-width:100%;height:48px;padding:0 12px;border-radius:12px;color:var(--ink);font:600 .95rem/48px var(--font-sans),Arial,sans-serif;-webkit-appearance:none;appearance:none;text-align:start}
 .stepped .shortDates input::-webkit-date-and-time-value{text-align:start}
+/* Each date box draws its own frame and clips what is inside it, so however a browser sizes its
+   date field (Safari gives it a width of its own), it can never spill into the next box. */
+.stepped .shortDates .dateBox{display:flex;align-items:center;min-width:0;height:48px;padding:0 12px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s ease,box-shadow .2s ease}
+.stepped .shortDates .dateBox input{flex:1 1 auto;width:100%;min-width:0;height:auto;min-height:24px;padding:0;border:0;border-radius:0;background:transparent;color:var(--ink);font:600 16px/1.3 var(--font-sans),Arial,sans-serif;outline:0;box-shadow:none}
+.stepped .shortDates .dateBox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,149,63,.18)}
+html[data-theme="dark"] .stepped .shortDates .dateBox{border-color:var(--line);background:#17332d}
+html[data-theme="dark"] .stepped .shortDates .dateBox input{background:transparent;color:#eaf3ef}
 @media(max-width:780px){.stepped .shortDates{grid-template-columns:1fr}}

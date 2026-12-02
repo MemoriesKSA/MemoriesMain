@@ -47,6 +47,18 @@ export function ElasticSelect({ label, name, options, value, onChange, placehold
     return () => { document.removeEventListener("pointerdown", close); window.removeEventListener("keydown", escape); };
   }, []);
 
+  // A list that opens inside the page (the short form's, since 2 Dec) pushes what is below it
+  // down, so bring it into view when it opens low on a phone screen. Lists that float over the
+  // page are left alone: scrolling those could move a clipped box underneath them.
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => {
+      const menu = rootRef.current?.querySelector<HTMLElement>(".elasticMenu");
+      if (menu && getComputedStyle(menu).position !== "absolute") menu.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
   return <div className={`elasticSelect formField ${open ? "open" : ""} ${disabled ? "disabled" : ""}`} ref={rootRef}>
     <span className="formLabel">{label}{required ? <b aria-hidden="true"> *</b> : null}</span>
     <input type="hidden" name={name} value={value} />
