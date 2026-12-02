@@ -125,9 +125,18 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
   // plan's place already chosen. Only one of the buttons below can be chosen
   // this way: anything else in the address is ignored, not trusted.
   const [startAt] = useState(() => quickDestinations.find((item) => item.city === initialCity && item.country === initialCountry));
-  const [country, setCountry] = useState(startAt?.country ?? "");
-  const [city, setCity] = useState(startAt?.city ?? "");
-  const [elsewhere, setElsewhere] = useState(false);
+  // Since 2 Dec everyone gets this form, so a country page's "Tell us" link
+  // (?country=turkey, maybe with a city) arrives here too: keep that country
+  // chosen under "Somewhere else", and the city only if it is one of its own.
+  const [startElsewhere] = useState(() => {
+    if (startAt) return null;
+    const found = plannableCountries.find((item) => item.value === initialCountry);
+    if (!found) return null;
+    return { country: found.value, city: found.cities.some((item) => item.value === initialCity) ? initialCity ?? "" : "" };
+  });
+  const [country, setCountry] = useState(startAt?.country ?? startElsewhere?.country ?? "");
+  const [city, setCity] = useState(startAt?.city ?? startElsewhere?.city ?? "");
+  const [elsewhere, setElsewhere] = useState(Boolean(startElsewhere));
   const [when, setWhen] = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -230,7 +239,13 @@ export function ShortPlanner({ locale = "en", source = "", today, initialCountry
     if (!party) return fail("who");
     const email = contact.trim().toLowerCase();
     const phone = whatsapp.trim() ? parsePhone(whatsapp) : null;
-    if (!emailPattern.test(email) || (whatsapp.trim() && !phone)) return fail("contact");
+    if (!emailPattern.test(email) || (whatsapp.trim() && !phone)) {
+      // Why the send was refused, so the counts can tell a missing email from a
+      // mistyped one or a WhatsApp number we could not read (2 Dec: 10 of 20
+      // senders were sent back here once and nobody could say why).
+      mark(!email ? "contact_noemail" : !emailPattern.test(email) ? "contact_bademail" : "contact_badphone");
+      return fail("contact");
+    }
 
     const dates = when === "exact" ? { fromDate, toDate } : placeholderDates(when, new Date());
     const [year, month] = when.split("-").map(Number);
