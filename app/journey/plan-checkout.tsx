@@ -170,8 +170,8 @@ export function PlanCheckout({
         {ar
           ? "ما قدرنا نفتح صفحة الدفع. حدّث الصفحة وجرّب مرة ثانية، أو راسلنا على "
           : "The payment form didn't load. Refresh the page and try again, or email "}
-        <a href="mailto:memoriesksasupport@gmail.com" dir="ltr" style={{ color: "var(--ink)" }}>
-          memoriesksasupport@gmail.com
+        <a href="mailto:support@memories.tours" dir="ltr" style={{ color: "var(--ink)" }}>
+          support@memories.tours
         </a>
         {ar ? "." : "."}
       </p>

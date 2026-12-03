@@ -25,3 +25,8 @@ export const COMPANY = {
   legalNameAr: "مؤسسة ميموريا جورنيس",
   unifiedNationalNumber: "7055186188",
 } as const;
+
+// The address customers write to and reply to (Microsoft 365 via GoDaddy, set up
+// 3 Dec 2026; Habib: "can we get like an actual official support email?").
+// Team notifications still go to JOURNEY_REVIEW_EMAIL, which the team reads.
+export const SUPPORT_EMAIL = "support@memories.tours";

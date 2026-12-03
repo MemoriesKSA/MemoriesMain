@@ -6,6 +6,7 @@ import { createSupabaseAdminClient } from "../../supabase-admin";
 import { newFollowToken, followUrl, releaseAt, deliveryPromise } from "../../follow/release";
 import { newPlanToken } from "../../journey/plan-link";
 import { saveRequestAnswers } from "../../request-answers";
+import { SUPPORT_EMAIL } from "../../company";
 
 
 export const runtime = "nodejs";
@@ -368,7 +369,7 @@ export async function POST(request: Request) {
     const confirmation = await resend.emails.send({
       from: fromEmail,
       to: [submission.email],
-      replyTo: reviewEmail,
+      replyTo: SUPPORT_EMAIL,
       subject: submission.locale === "ar" ? `استلمنا رحلة أحلامك، ${reference}` : `We received your dream journey, ${reference}`,
       text: submission.locale === "ar"
         ? `رحلة أحلامك وصلت إلينا.\n\nأهلًا ${submission.name}، شكرًا لمشاركتنا تفاصيل رحلتك إلى ${arabicCityLabel(cityLabel)}. سيقوم فريقنا بمراجعة طلبك والتواصل معك بالطريقة التي اخترتها.\n\nرقم الطلب: ${reference}`

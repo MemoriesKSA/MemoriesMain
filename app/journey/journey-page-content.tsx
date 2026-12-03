@@ -27,7 +27,7 @@ export async function JourneyPageContent({ token, locale, paymentNotice }: { tok
   const fromDate = formatJourneyDate(proposal.from_date, locale);
   const toDate = formatJourneyDate(proposal.to_date, locale);
   const priceLine = proposal.price != null ? `${proposal.currency} ${Number(proposal.price).toLocaleString(locale === "ar" ? "ar" : "en-US")}` : null;
-  const questions = t.questions("memoriesksasupport@gmail.com");
+  const questions = t.questions("support@memories.tours");
   // Real place names for this city, per language, so the itinerary can link
   // each one to a Maps search. Empty list simply means nothing gets linked.
   //
@@ -263,7 +263,7 @@ export async function JourneyPageContent({ token, locale, paymentNotice }: { tok
         )}
         <p style={{ textAlign: "center", color: "var(--muted)", fontSize: 13, marginTop: 32 }}>
           {questions.before}
-          <a href="mailto:memoriesksasupport@gmail.com" style={{ color: "var(--ink)" }} dir="ltr">
+          <a href="mailto:support@memories.tours" style={{ color: "var(--ink)" }} dir="ltr">
             {questions.email}
           </a>
           {questions.after}
@@ -279,12 +279,12 @@ const PAYMENT_NOTICES: Record<JourneyLocale, Record<PaymentNotice, string>> = {
   en: {
     paid: "Payment received. Your full plan is open below.",
     pending:
-      "We're confirming your payment. The plan unlocks as soon as it lands, so refresh in a minute. If it's still locked and money has left your account, email memoriesksasupport@gmail.com.",
+      "We're confirming your payment. The plan unlocks as soon as it lands, so refresh in a minute. If it's still locked and money has left your account, email support@memories.tours.",
     failed: "That payment didn't go through. You can try again below.",
   },
   ar: {
     paid: "وصلتنا دفعتك، وخطتك كاملة مفتوحة تحت.",
-    pending: "نتأكد من دفعتك الحين. الخطة تنفتح أول ما يوصلنا التأكيد، حدّث الصفحة بعد دقيقة. ولو بقيت مقفلة وانخصم منك المبلغ، راسلنا على memoriesksasupport@gmail.com.",
+    pending: "نتأكد من دفعتك الحين. الخطة تنفتح أول ما يوصلنا التأكيد، حدّث الصفحة بعد دقيقة. ولو بقيت مقفلة وانخصم منك المبلغ، راسلنا على support@memories.tours.",
     failed: "ما تمت عملية الدفع. تقدر تحاول مرة ثانية تحت.",
   },
 };

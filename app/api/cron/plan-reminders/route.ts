@@ -3,6 +3,7 @@ import { createSupabaseAdminClient } from "../../../supabase-admin";
 import { arabicCityLabel } from "../../../components/planner-data";
 import { PLANS_FREE } from "../../../journey/pricing";
 import { planUrl } from "../../../journey/plan-link";
+import { SUPPORT_EMAIL } from "../../../company";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -104,7 +105,7 @@ export async function GET(request: Request) {
       to: [plan.customer_email],
       // A reply is the easiest feedback there is, so it has to land with a
       // person rather than bounce off the sending address.
-      replyTo: reviewEmail,
+      replyTo: SUPPORT_EMAIL,
       subject: `How was your ${plan.city} plan? · كيف كانت خطتك؟`,
       html: `<div style="background:#f4f0e7;padding:32px;font-family:Arial,sans-serif"><div style="max-width:620px;margin:auto;background:#fff;border-radius:18px;padding:34px"><p style="color:#b88724;font-size:12px;letter-spacing:2px">MEMORIES</p><h1 style="color:#063b34;font-family:Georgia,serif;font-size:22px">Hello ${name}, how was your ${city} plan?</h1><p style="font-size:15px;line-height:1.8">Your plan is with you. If anything in it is wrong, missing, or could be better, tell us: reply to this email, or write to us on the <a href="${siteUrl}/feedback" style="color:#063b34;font-weight:700">feedback page</a>. We read every message ourselves.</p><p style="margin:22px 0"><a href="${link}" style="display:inline-block;padding:12px 20px;border-radius:10px;background:#063b34;color:#fff;text-decoration:none;font-weight:700">Open your plan · افتح خطتك</a></p><div dir="rtl" style="border-top:1px solid #e2e6e1;padding-top:18px"><p style="font-size:15px;line-height:1.9;margin:0">أهلًا ${name}، خطة ${cityAr} وصلتك. إذا فيها شي ناقص أو غلط أو تبي نغيّره، قل لنا: رد على هذا الإيميل، أو اكتب لنا من <a href="${siteUrl}/ar/feedback" style="color:#063b34;font-weight:700">صفحة الملاحظات</a>. نقرأ كل رسالة بأنفسنا.</p></div><p style="color:#6a746f;font-size:13px;margin-top:20px">Reference · رقم الطلب: ${reference}</p></div></div>`,
       text: `Hello ${plan.customer_name}, how was your ${plan.city} plan? If anything in it is wrong, missing, or could be better, reply to this email or write to us: ${siteUrl}/feedback
