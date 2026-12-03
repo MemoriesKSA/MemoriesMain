@@ -8,23 +8,25 @@ import { activeSeasonFor } from "../seasons-data";
 import { isPlannableCountry } from "./planner-data";
 import { SeasonLogoOnImage } from "./home-season-notice";
 
-const featured = ["alula", "riyadh", "jeddah-red-sea", "paris", "london", "japan"];
+// Every card here leads to a plan (3 Dec 2026): Paris and Japan, which we do not plan yet,
+// gave way to Istanbul and Thailand, which we do.
+const featured = ["alula", "riyadh", "jeddah-red-sea", "istanbul", "london", "thailand"];
 const highlights = {
   en: {
     alula: ["Saudi Arabia", "Walk through 200,000 years of human history", "Don’t miss the winter events among sandstone monuments, quiet desert trails and starlit nights: an experience like nowhere else."],
     riyadh: ["Saudi Arabia", "Feel the energy of a capital shaping the future", "From Diriyah’s heritage to exceptional dining and desert horizons, Riyadh rewards every kind of curiosity."],
     "jeddah-red-sea": ["Saudi Arabia", "Meet the Red Sea through history and colour", "Explore Al-Balad’s coral-stone lanes, then slow down beside clear water and an extraordinary living reef."],
-    paris: ["France", "Turn an iconic city into your own private story", "Art, neighbourhood cafés, timeless streets and beautiful tables, paced around the way you want to experience Paris."],
+    istanbul: ["Istanbul", "Two continents, one city that never runs out", "Mosques and bazaars by day, Bosphorus evenings and food streets the whole family enjoys, paced around the way you travel."],
     london: ["United Kingdom", "A world of culture in one endlessly changing city", "Theatre, football, museums, shopping and characterful neighbourhoods come together in a stay made entirely yours."],
-    japan: ["Japan", "Where quiet tradition meets thrilling modern life", "Move from Tokyo’s energy to Kyoto’s temples with thoughtful stays, smooth rail and unforgettable seasonal moments."],
+    thailand: ["Bangkok", "City energy, then island calm", "Bangkok’s palaces and night markets, then beaches and turquoise water, with halal food and quiet days planned in."],
   },
   ar: {
     alula: ["المملكة العربية السعودية", "سر بين مئتي ألف عام من التاريخ الإنساني", "لا تفوت فعاليات الشتاء بين المعالم الصخرية ومسارات الصحراء الهادئة وليالي النجوم تجربة لا تشبه أي مكان آخر."],
     riyadh: ["المملكة العربية السعودية", "عش طاقة عاصمة تصنع المستقبل", "من تراث الدرعية إلى المطاعم الاستثنائية وآفاق الصحراء، تكافئ الرياض كل فضول."],
     "jeddah-red-sea": ["المملكة العربية السعودية", "اكتشف البحر الأحمر عبر التاريخ والألوان", "تجوّل في مباني البلد المرجانية ثم استرخِ بجوار المياه الصافية والشعاب الحية المدهشة."],
-    paris: ["فرنسا", "حوّل المدينة الأيقونية إلى حكايتك الخاصة", "الفن ومقاهي الأحياء والشوارع الخالدة والموائد الجميلة، كلها بتجربة مصممة لك."],
+    istanbul: ["إسطنبول", "قارتان ومدينة لا تنفد حكاياتها", "مساجد وأسواق في النهار، وأمسيات على البوسفور وشوارع طعام تستمتع بها العائلة كلها، بإيقاع يناسب رحلتك."],
     london: ["المملكة المتحدة", "عالم من الثقافة في مدينة تتجدد باستمرار", "المسرح وكرة القدم والمتاحف والتسوق والأحياء المميزة تجتمع في إقامة خاصة بك."],
-    japan: ["اليابان", "حيث يلتقي هدوء التقاليد بحيوية الحاضر", "انتقل من طاقة طوكيو إلى معابد كيوتو بإقامات مدروسة وقطارات سلسة ومواسم لا تُنسى."],
+    thailand: ["بانكوك", "طاقة المدينة ثم هدوء الجزر", "قصور بانكوك وأسواقها الليلية، ثم الشواطئ والمياه الفيروزية، مع الطعام الحلال والأيام الهادئة في الحسبان."],
   },
 } as const;
 
